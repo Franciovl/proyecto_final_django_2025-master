@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAHB GROUP - {% block title %}Blog Gastronómico{% endblock title %}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/blog.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="{% url 'home' %}" class="logo">VAHB GROUP</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}">Inicio</a></li>
+                <li><a href="{% url 'posts:listar' %}">Blog</a></li>
+                <li><a href="#acerca">Acerca de</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="auth-buttons">
+                {% if user.is_authenticated %}
+                    <span class="user-badge badge-miembro" style="margin-right: 10px; align-self: center;">{{ user.username }}</span>
+                    <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.9rem;">Cerrar Sesión</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-secondary">Iniciar Sesión</a>
+                    <a href="{% url 'usuarios:registro' %}" class="btn btn-primary">Registrarme</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    {% if messages %}
+    <div style="max-width: 1000px; margin: 1rem auto; padding: 0 1rem;">
+        {% for message in messages %}
+        <div style="background: {% if message.tags == 'success' %}#e8f5e9{% elif message.tags == 'error' %}#fdecea{% else %}#eef2ff{% endif %}; color: {% if message.tags == 'success' %}#2e7d32{% elif message.tags == 'error' %}#c62828{% else %}#1e40af{% endif %}; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid #ddd;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock content %}
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>VAHB GROUP</h3>
+                <p>Tu guía gastronómica del Noreste Argentino. Sabores auténticos, historias verdaderas.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Inicio</a></li>
+                    <li><a href="{% url 'posts:listar' %}">Blog</a></li>
+                    <li><a href="#acerca">Acerca de</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>📧 contacto@vahbgroup.com.ar</li>
+                    <li>📍 Resistencia & Corrientes</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} VAHB GROUP. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

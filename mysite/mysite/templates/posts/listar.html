@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>Sabores del Noreste Argentino</h1>
+        <p>Descubrí la gastronomía auténtica de Resistencia y Corrientes. Recetas tradicionales, restaurantes imperdibles y la cultura culinaria de nuestra región.</p>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<div class="container">
+    <div class="categories-filter" style="justify-content: space-between; align-items: center;">
+        
+        <!-- Categories Chips -->
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="?id=&orden={{ request.GET.orden }}" class="category-chip todas {% if not request.GET.id %}active{% endif %}" style="text-decoration: none;">
+                🍽️ Todas
+            </a>
+            {% for c in categoria %}
+                <a href="?id={{ c.id }}&orden={{ request.GET.orden }}" class="category-chip {% if request.GET.id == c.id|stringformat:'s' %}active{% endif %}" style="text-decoration: none; border-color: var(--primary-color); color: var(--primary-color);">
+                    {{ c.nombre }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <!-- Region Chips -->
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="?id={{ request.GET.id }}&orden={{ request.GET.orden }}&region=" class="category-chip todas {% if not request.GET.region %}active{% endif %}" style="text-decoration: none;">
+                🌍 Todas las zonas
+            </a>
+            <a href="?id={{ request.GET.id }}&orden={{ request.GET.orden }}&region=RES" class="category-chip resistencia {% if request.GET.region == 'RES' %}active{% endif %}" style="text-decoration: none;">
+                🔥 Resistencia
+            </a>
+            <a href="?id={{ request.GET.id }}&orden={{ request.GET.orden }}&region=COR" class="category-chip corrientes {% if request.GET.region == 'COR' %}active{% endif %}" style="text-decoration: none;">
+                🌊 Corrientes
+            </a>
+            <a href="?id={{ request.GET.id }}&orden={{ request.GET.orden }}&region=GEN" class="category-chip {% if request.GET.region == 'GEN' %}active{% endif %}" style="text-decoration: none; border-color: var(--accent-color); color: var(--accent-color);">
+                🧭 General
+            </a>
+        </div>
+
+        <!-- Order Dropdown -->
+        <div class="form-group" style="margin-bottom: 0; min-width: 200px;">
+            <form method="GET" action="">
+                <input type="hidden" name="id" value="{{ request.GET.id }}">
+                <select name="orden" id="orden" onchange="this.form.submit()" style="padding: 0.5rem; border-radius: 20px;">
+                    <option value="antiguedad_desc" {% if request.GET.orden == "antiguedad_desc" %}selected{% endif %}>Más recientes</option>
+                    <option value="antiguedad_asc" {% if request.GET.orden == "antiguedad_asc" %}selected{% endif %}>Más antiguos</option>
+                    <option value="alfabetico_asc" {% if request.GET.orden == "alfabetico_asc" %}selected{% endif %}>A-Z</option>
+                    <option value="alfabetico_desc" {% if request.GET.orden == "alfabetico_desc" %}selected{% endif %}>Z-A</option>
+                </select>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<main class="container" id="blog">
+
+    <!-- Articles Grid -->
+    <section class="section">
+        <h2 class="section-title">Publicaciones</h2>
+        
+        {% if posts %}
+            <div class="articles-grid">
+                <!-- Botón Crear Nuevo Artículo (Visible para colaboradores) -->
+                {% if user.is_authenticated %}
+                <div style="grid-column: 1 / -1; margin-bottom: 1rem; text-align: right;">
+                    <a href="{% url 'posts:crear_post' %}" class="btn btn-primary">
+                        ✍️ Nuevo Artículo
+                    </a>
+                </div>
+                {% endif %}
+
+                {% for p in posts %}
+                <div class="article-card-wrapper" style="position: relative;">
+                    <a href="{% url 'posts:detalle' p.id %}" class="article-card" style="text-decoration: none; color: inherit; display: block;">
+                        {% if p.imagen %}
+                            <img src="{{ p.imagen.url }}" class="article-image" alt="{{ p.titulo }}">
+                        {% else %}
+                            <div style="width: 100%; height: 250px; background-color: #ddd; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: #666;">Sin imagen</span>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="article-content">
+                            <span class="article-category" style="background-color: rgba(212, 99, 75, 0.1); color: var(--primary-color);">
+                                {{ p.categoria_post }}
+                            </span>
+                            <span class="article-category {% if p.region == 'RES' %}resistencia{% elif p.region == 'COR' %}corrientes{% endif %}" style="margin-left: 8px;">
+                                {% if p.region == 'RES' %}Resistencia{% elif p.region == 'COR' %}Corrientes{% else %}General{% endif %}
+                            </span>
+                            <h3>{{ p.titulo }}</h3>
+                            <p class="article-excerpt">{{ p.cuerpo|truncatewords:20 }}</p>
+                            
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <div class="author-avatar">{{ p.autor.username|slice:":2"|upper|default:"AN" }}</div> 
+                                    <span>{{ p.autor.username|default:"Anónimo" }}</span>
+                                </div>
+                                <div class="comments-count">
+                                    📅 {{ p.fecha|date:"d M Y" }}
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Acciones para el autor del post -->
+                    {% if user == p.autor or user.is_superuser %}
+                    <div style="position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.9); padding: 5px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <a href="{% url 'posts:editar_post' pk=p.pk %}" title="Editar" style="text-decoration: none; margin-right: 5px; font-size: 1.2rem;">✏️</a>
+                        <a href="{% url 'posts:eliminar_post' pk=p.pk %}" title="Eliminar" style="text-decoration: none; font-size: 1.2rem;">🗑️</a>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="text-align: center;">
+                <p style="font-size: 1.2rem; color: var(--gray);">No se encontraron publicaciones.</p>
+                {% if user.is_authenticated %}
+                <a href="{% url 'posts:crear_post' %}" class="btn btn-primary" style="margin-top: 1rem;">
+                    ✍️ Crear primer artículo
+                </a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- About Section Content -->
+    <section class="about-section" id="acerca">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Sobre VAHB GROUP</h2>
+                <p>Somos un equipo apasionado por la gastronomía del Noreste Argentino. Nacimos con la misión de difundir y preservar las tradiciones culinarias de Resistencia y Corrientes.</p>
+                <p>Creemos que la comida es cultura, identidad y memoria. A través de nuestro blog, compartimos recetas ancestrales, descubrimos nuevos talentos gastronómicos y construimos una comunidad que celebra los sabores auténticos de nuestra tierra.</p>
+            </div>
+            <div class="team-logo">
+                VAHB<br>GROUP
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section Content -->
+    <section class="contact-section" id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contact-grid">
+            <form class="contact-form" action="{% url 'posts:contacto' %}" method="post">
+                {% csrf_token %}
+                <input type="text" name="nombre" placeholder="Nombre completo" required>
+                <input type="email" name="email" placeholder="Correo electrónico" required>
+                <input type="text" name="asunto" placeholder="Asunto">
+                <textarea name="mensaje" placeholder="Mensaje" required></textarea>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensaje</button>
+            </form>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>contacto@vahbgroup.com.ar</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Ubicación</h4>
+                        <p>Resistencia, Chaco & Corrientes, Corrientes<br>Noreste Argentino</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+{% endblock content %}

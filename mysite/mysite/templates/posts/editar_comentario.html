@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container" style="max-width: 600px; margin: 4rem auto; padding: 0 1rem;">
+    <div class="card" style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 2rem;">
+        <h2 style="color: var(--primary-color); text-align: center; margin-bottom: 2rem;">Editar Comentario</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label for="{{ form.texto.id_for_label }}" style="display: block; margin-bottom: 0.5rem; color: var(--dark); font-weight: 500;">
+                    Comentario
+                </label>
+                {{ form.texto }}
+                {% if form.texto.errors %}
+                <div style="color: #dc3545; font-size: 0.875rem; margin-top: 0.25rem;">
+                    {{ form.texto.errors }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                <a href="{% url 'posts:detalle' pk=comentario.post.pk %}" class="btn btn-secondary" style="text-decoration: none;">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Actualizar Comentario</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

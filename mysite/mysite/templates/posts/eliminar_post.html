@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container" style="max-width: 600px; margin: 4rem auto; padding: 0 1rem;">
+    <div class="card" style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 2rem; text-align: center;">
+        <h2 style="color: #dc3545; margin-bottom: 1.5rem;">¿Eliminar Artículo?</h2>
+        
+        <p style="color: var(--gray); margin-bottom: 2rem;">
+            Estás a punto de eliminar el artículo <strong>"{{ post.titulo }}"</strong>. <br>
+            Esta acción no se puede deshacer.
+        </p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="{% url 'posts:listar' %}" class="btn btn-secondary" style="text-decoration: none;">Cancelar</a>
+                <button type="submit" class="btn btn-primary" style="background-color: #dc3545; border-color: #dc3545;">Sí, Eliminar</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

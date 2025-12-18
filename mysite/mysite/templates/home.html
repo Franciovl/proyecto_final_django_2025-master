@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio{% endblock title %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>Sabores del Noreste Argentino</h1>
+        <p>Descubrí la gastronomía auténtica de Resistencia y Corrientes. Recetas tradicionales, restaurantes imperdibles y la cultura culinaria de nuestra región.</p>
+        <a href="{% url 'posts:listar' %}" class="btn btn-secondary" style="color: white; border-color: white; margin-top: 1rem;">Ver Publicaciones</a>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="container">
+    
+    <!-- Featured Article (Static for now) -->
+    <article class="featured-article" onclick="window.location.href='{% url 'posts:listar' %}'">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&h=600&fit=crop" alt="Plato destacado">
+        <div class="featured-overlay">
+            <span class="featured-badge">⭐ DESTACADO</span>
+            <h2>Chipa: El Pan Sagrado del Litoral</h2>
+            <p>Exploramos la historia y las variaciones de este ícono gastronómico guaraní que conquistó el paladar argentino.</p>
+        </div>
+    </article>
+
+    <!-- About Section -->
+    <section class="about-section" id="acerca">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Sobre VAHB GROUP</h2>
+                <p>Somos un equipo apasionado por la gastronomía del Noreste Argentino. Nacimos con la misión de difundir y preservar las tradiciones culinarias de Resistencia y Corrientes.</p>
+                <p>Creemos que la comida es cultura, identidad y memoria. A través de nuestro blog, compartimos recetas ancestrales, descubrimos nuevos talentos gastronómicos y construimos una comunidad que celebra los sabores auténticos de nuestra tierra.</p>
+            </div>
+            <div class="team-logo">
+                VAHB<br>GROUP
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contact-grid">
+            <form class="contact-form" action="#" method="post" onsubmit="alert('Mensaje enviado (demo)!'); return false;">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="text" placeholder="Asunto">
+                <textarea placeholder="Mensaje" required></textarea>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensaje</button>
+            </form>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>contacto@vahbgroup.com.ar</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Ubicación</h4>
+                        <p>Resistencia, Chaco & Corrientes, Corrientes<br>Noreste Argentino</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %}

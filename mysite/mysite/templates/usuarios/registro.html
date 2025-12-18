@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Registro{% endblock title %}
+
+{% block content %}
+<main class="container" style="margin-top: 4rem; margin-bottom: 4rem; max-width: 500px;">
+    <div class="about-section" style="padding: 2rem;">
+        <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Registro</h2>
+        <form action="" method="post" class="contact-form">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+                <div class="error-message active" style="margin-bottom: 1rem;">
+                    Por favor, corrija los errores abajo.
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small style="color: var(--gray); display: block; margin-top: 0.2rem;">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div style="color: red; font-size: 0.85rem; margin-top: 0.2rem;">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">REGISTRARSE</button>
+            
+            <div style="text-align: center; margin-top: 1rem;">
+                <p>¿Ya tienes cuenta? <a href="{% url 'login' %}" style="color: var(--primary-color);">Inicia sesión</a></p>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock content %}

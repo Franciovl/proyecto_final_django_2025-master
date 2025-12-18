@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<!-- saved from url=(0028)http://127.0.0.1:8000/posts/ -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAHB GROUP - Blog Gastronómico</title>
+    <link rel="stylesheet" type="text/css" href="./blog_gastronomico_files/blog.css">
+    
+<style type="text/css"></style><style type="text/css" id="operaUserStyle"></style></head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="http://127.0.0.1:8000/" class="logo">VAHB GROUP</a>
+            <ul class="nav-links">
+                <li><a href="http://127.0.0.1:8000/">Inicio</a></li>
+                <li><a href="http://127.0.0.1:8000/posts/">Blog</a></li>
+                <li><a href="http://127.0.0.1:8000/posts/#acerca">Acerca de</a></li>
+                <li><a href="http://127.0.0.1:8000/posts/#contacto">Contacto</a></li>
+            </ul>
+            <div class="auth-buttons">
+                
+                    <a href="http://127.0.0.1:8000/login/" class="btn btn-secondary">Iniciar Sesión</a>
+                    <a href="http://127.0.0.1:8000/usuarios/registro/" class="btn btn-primary">Registrarme</a>
+                
+            </div>
+        </nav>
+    </header>
+
+    
+
+    
+
+<!-- Hero Section -->
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>Sabores del Noreste Argentino</h1>
+        <p>Descubrí la gastronomía auténtica de Resistencia y Corrientes. Recetas tradicionales, restaurantes imperdibles y la cultura culinaria de nuestra región.</p>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<div class="container">
+    <div class="categories-filter" style="justify-content: space-between; align-items: center;">
+        
+        <!-- Categories Chips -->
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="http://127.0.0.1:8000/posts/?id=&amp;orden=" class="category-chip todas active" style="text-decoration: none;">
+                🍽️ Todas
+            </a>
+            
+                <a href="http://127.0.0.1:8000/posts/?id=3&amp;orden=" class="category-chip " style="text-decoration: none; border-color: var(--primary-color); color: var(--primary-color);">
+                    Bebidas
+                </a>
+            
+                <a href="http://127.0.0.1:8000/posts/?id=5&amp;orden=" class="category-chip " style="text-decoration: none; border-color: var(--primary-color); color: var(--primary-color);">
+                    Comida Rápida
+                </a>
+            
+                <a href="http://127.0.0.1:8000/posts/?id=4&amp;orden=" class="category-chip " style="text-decoration: none; border-color: var(--primary-color); color: var(--primary-color);">
+                    Entradas
+                </a>
+            
+                <a href="http://127.0.0.1:8000/posts/?id=1&amp;orden=" class="category-chip " style="text-decoration: none; border-color: var(--primary-color); color: var(--primary-color);">
+                    Platos Principales
+                </a>
+            
+                <a href="http://127.0.0.1:8000/posts/?id=2&amp;orden=" class="category-chip " style="text-decoration: none; border-color: var(--primary-color); color: var(--primary-color);">
+                    Postres
+                </a>
+            
+        </div>
+
+        <!-- Region Chips -->
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <a href="http://127.0.0.1:8000/posts/?id=&amp;orden=&amp;region=" class="category-chip todas active" style="text-decoration: none;">
+                🌍 Todas las zonas
+            </a>
+            <a href="http://127.0.0.1:8000/posts/?id=&amp;orden=&amp;region=RES" class="category-chip resistencia " style="text-decoration: none;">
+                🔥 Resistencia
+            </a>
+            <a href="http://127.0.0.1:8000/posts/?id=&amp;orden=&amp;region=COR" class="category-chip corrientes " style="text-decoration: none;">
+                🌊 Corrientes
+            </a>
+            <a href="http://127.0.0.1:8000/posts/?id=&amp;orden=&amp;region=GEN" class="category-chip " style="text-decoration: none; border-color: var(--accent-color); color: var(--accent-color);">
+                🧭 General
+            </a>
+        </div>
+
+        <!-- Order Dropdown -->
+        <div class="form-group" style="margin-bottom: 0; min-width: 200px;">
+            <form method="GET" action="http://127.0.0.1:8000/posts/">
+                <input type="hidden" name="id" value="">
+                <select name="orden" id="orden" onchange="this.form.submit()" style="padding: 0.5rem; border-radius: 20px;">
+                    <option value="antiguedad_desc">Más recientes</option>
+                    <option value="antiguedad_asc">Más antiguos</option>
+                    <option value="alfabetico_asc">A-Z</option>
+                    <option value="alfabetico_desc">Z-A</option>
+                </select>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<main class="container" id="blog">
+
+    <!-- Articles Grid -->
+    <section class="section">
+        <h2 class="section-title">Publicaciones</h2>
+        
+        
+            <div class="articles-grid">
+                <!-- Botón Crear Nuevo Artículo (Visible para colaboradores) -->
+                
+
+                
+                <div class="article-card-wrapper" style="position: relative;">
+                    <a href="http://127.0.0.1:8000/posts/detalle/7" class="article-card" style="text-decoration: none; color: inherit; display: block;">
+                        
+                            <img src="./blog_gastronomico_files/04psph3o.jpg" class="article-image" alt="Chimba mboca">
+                        
+                        
+                        <div class="article-content">
+                            <span class="article-category" style="background-color: rgba(212, 99, 75, 0.1); color: var(--primary-color);">
+                                Comida Rápida
+                            </span>
+                            <span class="article-category corrientes" style="margin-left: 8px;">
+                                Corrientes
+                            </span>
+                            <h3>Chimba mboca</h3>
+                            <p class="article-excerpt">El chipá mbocá es un pan de queso guaraní, tradicional de Paraguay y el noreste argentino, hecho de masa de …</p>
+                            
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <div class="author-avatar">LE</div> 
+                                    <span>lemurenllamas</span>
+                                </div>
+                                <div class="comments-count">
+                                    📅 17 Dic 2025
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Acciones para el autor del post -->
+                    
+                </div>
+                
+                <div class="article-card-wrapper" style="position: relative;">
+                    <a href="http://127.0.0.1:8000/posts/detalle/1" class="article-card" style="text-decoration: none; color: inherit; display: block;">
+                        
+                            <img src="./blog_gastronomico_files/asado.jpg" class="article-image" alt="El mejor asado argentino">
+                        
+                        
+                        <div class="article-content">
+                            <span class="article-category" style="background-color: rgba(212, 99, 75, 0.1); color: var(--primary-color);">
+                                Platos Principales
+                            </span>
+                            <span class="article-category resistencia" style="margin-left: 8px;">
+                                Resistencia
+                            </span>
+                            <h3>El mejor asado argentino</h3>
+                            <p class="article-excerpt">El asado es más que una comida, es un ritual. Aquí te cuento cómo elegir la carne, preparar el fuego …</p>
+                            
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <div class="author-avatar">AD</div> 
+                                    <span>admin</span>
+                                </div>
+                                <div class="comments-count">
+                                    📅 17 Dic 2025
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Acciones para el autor del post -->
+                    
+                </div>
+                
+                <div class="article-card-wrapper" style="position: relative;">
+                    <a href="http://127.0.0.1:8000/posts/detalle/5" class="article-card" style="text-decoration: none; color: inherit; display: block;">
+                        
+                            <img src="./blog_gastronomico_files/hanmbuguesa.jpg" class="article-image" alt="Hamburguesa gourmet en casa">
+                        
+                        
+                        <div class="article-content">
+                            <span class="article-category" style="background-color: rgba(212, 99, 75, 0.1); color: var(--primary-color);">
+                                Comida Rápida
+                            </span>
+                            <span class="article-category corrientes" style="margin-left: 8px;">
+                                Corrientes
+                            </span>
+                            <h3>Hamburguesa gourmet en casa</h3>
+                            <p class="article-excerpt">Blend de carnes, pan de papa casero y una salsa especial. Lleva tus noches de hamburguesa al siguiente nivel...</p>
+                            
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <div class="author-avatar">AD</div> 
+                                    <span>admin</span>
+                                </div>
+                                <div class="comments-count">
+                                    📅 16 Dic 2025
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Acciones para el autor del post -->
+                    
+                </div>
+                
+                <div class="article-card-wrapper" style="position: relative;">
+                    <a href="http://127.0.0.1:8000/posts/detalle/2" class="article-card" style="text-decoration: none; color: inherit; display: block;">
+                        
+                            <img src="./blog_gastronomico_files/tiramisu.jpg" class="article-image" alt="Tiramisú clásico">
+                        
+                        
+                        <div class="article-content">
+                            <span class="article-category" style="background-color: rgba(212, 99, 75, 0.1); color: var(--primary-color);">
+                                Postres
+                            </span>
+                            <span class="article-category resistencia" style="margin-left: 8px;">
+                                Resistencia
+                            </span>
+                            <h3>Tiramisú clásico</h3>
+                            <p class="article-excerpt">Capas de vainillas empapadas en café, crema de mascarpone y cacao. Un postre que nunca falla y es muy fácil …</p>
+                            
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <div class="author-avatar">AD</div> 
+                                    <span>admin</span>
+                                </div>
+                                <div class="comments-count">
+                                    📅 15 Dic 2025
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Acciones para el autor del post -->
+                    
+                </div>
+                
+                <div class="article-card-wrapper" style="position: relative;">
+                    <a href="http://127.0.0.1:8000/posts/detalle/3" class="article-card" style="text-decoration: none; color: inherit; display: block;">
+                        
+                            <img src="./blog_gastronomico_files/limonada.jpg" class="article-image" alt="Limonada con menta y jengibre">
+                        
+                        
+                        <div class="article-content">
+                            <span class="article-category" style="background-color: rgba(212, 99, 75, 0.1); color: var(--primary-color);">
+                                Bebidas
+                            </span>
+                            <span class="article-category resistencia" style="margin-left: 8px;">
+                                Resistencia
+                            </span>
+                            <h3>Limonada con menta y jengibre</h3>
+                            <p class="article-excerpt">Olvídate de las gaseosas. Esta limonada casera con un toque de jengibre y menta fresca es la bebida perfecta para …</p>
+                            
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <div class="author-avatar">AD</div> 
+                                    <span>admin</span>
+                                </div>
+                                <div class="comments-count">
+                                    📅 12 Dic 2025
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Acciones para el autor del post -->
+                    
+                </div>
+                
+                <div class="article-card-wrapper" style="position: relative;">
+                    <a href="http://127.0.0.1:8000/posts/detalle/4" class="article-card" style="text-decoration: none; color: inherit; display: block;">
+                        
+                            <img src="./blog_gastronomico_files/empanada.jpg" class="article-image" alt="Empanadas de carne cortada a cuchillo">
+                        
+                        
+                        <div class="article-content">
+                            <span class="article-category" style="background-color: rgba(212, 99, 75, 0.1); color: var(--primary-color);">
+                                Entradas
+                            </span>
+                            <span class="article-category corrientes" style="margin-left: 8px;">
+                                Corrientes
+                            </span>
+                            <h3>Empanadas de carne cortada a cuchillo</h3>
+                            <p class="article-excerpt">El secreto está en la cebolla y en cocinar la carne lo justo. Te enseño a hacer la masa casera …</p>
+                            
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <div class="author-avatar">AD</div> 
+                                    <span>admin</span>
+                                </div>
+                                <div class="comments-count">
+                                    📅 07 Dic 2025
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Acciones para el autor del post -->
+                    
+                </div>
+                
+                <div class="article-card-wrapper" style="position: relative;">
+                    <a href="http://127.0.0.1:8000/posts/detalle/6" class="article-card" style="text-decoration: none; color: inherit; display: block;">
+                        
+                            <img src="./blog_gastronomico_files/tiramisu_s8B9fL1.jpg" class="article-image" alt="Flan casero con dulce de leche">
+                        
+                        
+                        <div class="article-content">
+                            <span class="article-category" style="background-color: rgba(212, 99, 75, 0.1); color: var(--primary-color);">
+                                Postres
+                            </span>
+                            <span class="article-category corrientes" style="margin-left: 8px;">
+                                Corrientes
+                            </span>
+                            <h3>Flan casero con dulce de leche</h3>
+                            <p class="article-excerpt">Huevos, leche, azúcar y vainilla. La magia de lo simple. Acompáñalo con una buena cucharada de dulce de leche y …</p>
+                            
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <div class="author-avatar">AD</div> 
+                                    <span>admin</span>
+                                </div>
+                                <div class="comments-count">
+                                    📅 27 Nov 2025
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <!-- Acciones para el autor del post -->
+                    
+                </div>
+                
+            </div>
+        
+    </section>
+
+    <!-- About Section Content -->
+    <section class="about-section" id="acerca">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Sobre VAHB GROUP</h2>
+                <p>Somos un equipo apasionado por la gastronomía del Noreste Argentino. Nacimos con la misión de difundir y preservar las tradiciones culinarias de Resistencia y Corrientes.</p>
+                <p>Creemos que la comida es cultura, identidad y memoria. A través de nuestro blog, compartimos recetas ancestrales, descubrimos nuevos talentos gastronómicos y construimos una comunidad que celebra los sabores auténticos de nuestra tierra.</p>
+            </div>
+            <div class="team-logo">
+                VAHB<br>GROUP
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section Content -->
+    <section class="contact-section" id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contact-grid">
+            <form class="contact-form" action="http://127.0.0.1:8000/posts/contacto/" method="post">
+                <input type="hidden" name="csrfmiddlewaretoken" value="zBXaFq9WctggBNehu1AeIXFzH4xNYknE7il3H3sbAcK1hK606CLFHldsvivw3BKy">
+                <input type="text" name="nombre" placeholder="Nombre completo" required="">
+                <input type="email" name="email" placeholder="Correo electrónico" required="">
+                <input type="text" name="asunto" placeholder="Asunto">
+                <textarea name="mensaje" placeholder="Mensaje" required=""></textarea>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensaje</button>
+            </form>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>contacto@vahbgroup.com.ar</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Ubicación</h4>
+                        <p>Resistencia, Chaco &amp; Corrientes, Corrientes<br>Noreste Argentino</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>VAHB GROUP</h3>
+                <p>Tu guía gastronómica del Noreste Argentino. Sabores auténticos, historias verdaderas.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="http://127.0.0.1:8000/">Inicio</a></li>
+                    <li><a href="http://127.0.0.1:8000/posts/">Blog</a></li>
+                    <li><a href="http://127.0.0.1:8000/posts/#acerca">Acerca de</a></li>
+                    <li><a href="http://127.0.0.1:8000/posts/#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <ul>
+                    <li>📧 contacto@vahbgroup.com.ar</li>
+                    <li>📍 Resistencia &amp; Corrientes</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 VAHB GROUP. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+
+</body></html>
